@@ -134,6 +134,11 @@ figure{margin:0}
 .grid3 i{aspect-ratio:9/14;background:var(--scr-2);position:relative}
 .grid3 i.pin::after{content:"вход";position:absolute;left:4px;bottom:4px;font-style:normal;font-size:9px;background:var(--ember);color:#1b1206;border-radius:4px;padding:1px 4px;font-weight:700}
 .mock-note{font-size:13px;color:var(--muted)}
+.lm{display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 18px;text-decoration:none}
+.lm img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--ember)}
+.lm span{font-size:14.5px;min-width:0}
+.lm b{display:block;font-size:16px;color:var(--ember);margin-bottom:2px}
+.lm:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 </style>
 
 </head>
@@ -165,7 +170,7 @@ figure{margin:0}
     <li>Воронка у вас работает: VSL, тест-драйв за 1900 ₽, флагман. Узкое место раньше неё: людей, которые доходят до входа, мало</li>
     <li>Почти весь вход держится на ручной переписке после подписки. Это потолок: сколько успевает написать один человек, столько и регистраций</li>
     <li>Нарезки собирают охват, но ничего не обещают, поэтому кодовое слово под ними молчит. На ролике Павла, где слово обещало конкретный подарок, комментариев было в 8 раз больше на каждый просмотр</li>
-    <li>Предлагаем взять участок: пробные ленивые рилс в основном аккаунте Павла, у каждого одно кодовое слово, подарок приходит ботом сразу, дальше ссылка на VSL с нашей меткой</li>
+    <li>Предлагаем взять участок: пробные ленивые рилс в основном аккаунте Павла, у каждого одно кодовое слово. Человек попадает в Telegram-бот, подписывается на основной канал, сразу получает подарок, дальше VSL с нашей меткой. Так каждый вход ещё и пополняет базу в Telegram</li>
     <li>Первые 2 недели - тест и замер, после него называем цифру регистраций на месяц. Ваши 9 нарезок в сутки, работа Серёжи и Пети не меняются</li>
   </ol>
 </section>
@@ -219,7 +224,8 @@ figure{margin:0}
       <div class="steps">
         <span class="step ours">Ленивый рилс с обещанием</span><span class="arr">→</span>
         <span class="step ours">Слово в комментарии</span><span class="arr">→</span>
-        <span class="step ours">Бот сразу присылает подарок</span><span class="arr">→</span>
+        <span class="step ours">Telegram-бот: подписка на канал</span><span class="arr">→</span>
+        <span class="step ours">Подарок в боте</span><span class="arr">→</span>
         <span class="step ours">VSL по метке</span><span class="arr">→</span>
         <span class="step">Тест-драйв 1900 ₽</span><span class="arr">→</span>
         <span class="step">Флагман</span>
@@ -243,9 +249,10 @@ figure{margin:0}
       <tr><td>Наталья</td><td>База, когорты, запуски, запуск 18.12</td></tr>
       <tr><td>Серёжа</td><td>Контент-завод, инфоповоды по базе, нарезки</td></tr>
       <tr><td>Петя</td><td>Платный трафик: Яндекс, РСЯ, Telegram Ads</td></tr>
-      <tr class="us"><td>Елена и Роман</td><td>Пробные ленивые рилс с кодовыми словами в аккаунте Павла, бот с подарком, вход в VSL, отчёт по регистрациям</td></tr>
+      <tr class="us"><td>Елена и Роман</td><td>Пробные ленивые рилс с кодовыми словами в аккаунте Павла, Telegram-бот с проверкой подписки и подарком, вход в VSL, отчёт по регистрациям</td></tr>
     </tbody>
   </table></div>
+  <p class="insight">Рилс, бот и подарок должны говорить одним смыслом: что пообещали в ролике, то человек и получает в боте, и об этом же ему пишет канал. Когда эти куски делают разные люди, обещания расходятся, и человек теряется по дороге. Поэтому весь вход мы собираем одной цепочкой</p>
 </section>
 
 <section>
@@ -278,39 +285,39 @@ figure{margin:0}
       <figcaption><b>1. Слово в комментарии.</b> Первый комментарий оставляем сами, это подсказывает людям, что писать</figcaption>
     </figure>
     <figure class="ph">
-      <div class="phone" role="img" aria-label="Макет сообщения бота в директе с подарком и ссылкой на VSL">
+      <div class="phone" role="img" aria-label="Макет директа Instagram: ответ на слово со ссылкой в Telegram-бот">
         <span class="notch"></span>
         <div class="scr-head"><span class="ava"></span>pavelkochkinrussia</div>
         <div class="dm">
-          <div class="bub">Привет! Вот практика, о которой говорил Павел. 10 минут, можно прямо сейчас<span class="btn">Открыть практику</span></div>
-          <div class="bub">Что сейчас ближе вам?<br>1 - устал(а)<br>2 - не понимаю, куда дальше</div>
-          <div class="bub me">2</div>
-          <div class="bub">Тогда начните с разговора Павла о том, как найти направление<span class="btn">Смотреть видео</span></div>
+          <div class="bub me">ЗАПРОС</div>
+          <div class="bub">Держите! Тест «Почему не горят глаза» и первый шаг от Павла ждут вас в Telegram<span class="btn">Открыть в Telegram</span></div>
         </div>
       </div>
-      <figcaption><b>2. Подарок в директ сразу.</b> Бот в Salebot, один вопрос про ситуацию, дальше VSL по метке</figcaption>
+      <figcaption><b>2. Ссылка в бот.</b> Директ отвечает на слово автоматически и ведёт в Telegram</figcaption>
     </figure>
     <figure class="ph">
-      <div class="phone" role="img" aria-label="Макет профиля с одной ссылкой, хайлайтом Начни здесь и закреплёнными роликами-входами">
+      <div class="phone" role="img" aria-label="Макет Telegram-бота: проверка подписки на канал и выдача теста">
         <span class="notch"></span>
-        <div class="prof">
-          <div class="top"><span class="ava"></span><div class="nums"><span><b>36 тыс</b>подписчики</span></div></div>
-          <div class="bio"><b>Павел Кочкин</b><br>Предназначение: кто я, куда я и как это реализовать</div>
-          <div class="link">Бесплатный урок</div>
-          <div class="hl"><span><i></i>Начни здесь</span><span><i></i>Отзывы</span><span><i></i>Метод</span></div>
+        <div class="scr-head"><span class="ava"></span>Бот Павла Кочкина</div>
+        <div class="dm">
+          <div class="bub">Тест уже готов. Подпишитесь на канал Павла, там всё продолжение<span class="btn">Подписаться на канал</span><span class="btn">Я подписался(ась)</span></div>
+          <div class="bub me">Я подписалась</div>
+          <div class="bub">Отлично! Вот ваш тест, 2 минуты<span class="btn">Пройти тест</span></div>
         </div>
-        <div class="grid3"><i class="pin"></i><i class="pin"></i><i class="pin"></i><i></i><i></i><i></i></div>
       </div>
-      <figcaption><b>3. Дверь в профиле.</b> Одна ссылка, «Начни здесь» и 3 закреплённых ролика-входа</figcaption>
+      <figcaption><b>3. Подписка и подарок.</b> Бот проверяет подписку на основной канал и выдаёт подарок. Каждый вход пополняет базу в Telegram</figcaption>
     </figure>
   </div>
   <p class="mock-note">Это макеты для понимания механики. Тексты, подарок и вопрос бота собираем из ваших материалов</p>
   <div class="cols">
-    <div class="card"><h3>Подарок из ваших материалов</h3><p>Выбираем вместе из того, что уже есть: одна практика курса на 10-15 минут, статья со статейника, короткий тест «есть ли у меня запрос». Каждый подарок продолжается приглашением на VSL</p></div>
-    <div class="card"><h3>Бот в вашей системе</h3><p>Собираем в Salebot, чтобы всё осталось в одной системе. Слово в комментарии → сообщение в директ → подарок → один вопрос про ситуацию → ссылка на VSL</p></div>
+    <div class="card"><h3>Подарок из ваших смыслов</h3><p>Интерактивный тест на основе портретов вашей аудитории и постов Павла. В декабре он подводит к планированию года и к вашему запуску. Прототип ниже</p></div>
+    <div class="card"><h3>Бот в Telegram</h3><p>Слово в комментарии → директ со ссылкой → Telegram-бот → подписка на основной канал → подарок → VSL. Бот собираем в вашей системе, чтобы база была в одном месте</p></div>
     <div class="card"><h3>Метка на каждом шаге</h3><p>У каждой темы своя метка. В отчёте видно, какой ролик дал слова, какой дал регистрации, а какой только просмотры</p></div>
   </div>
-  <p class="sub">Дверь в профиле: шапка с одним действием и 3 закреплённых рилс-входа с кодовыми словами. Шапку снаружи мы целиком не видели, сверим на старте</p>
+  <a class="lm" href="https://kursk-24.github.io/kochkin-strategiya/test/">
+    <img src="https://kursk-24.github.io/kochkin-strategiya/test/img/ava.jpg" alt="" width="56" height="56">
+    <span><b>Прототип подарка: тест «Почему не горят глаза»</b>5 вопросов, 4 типа из ваших портретов аудитории, цитата и вопрос Павла, мостик к планированию 2027 и тест-драйву. Откройте и пройдите →</span>
+  </a>
 </section>
 
 <section>
@@ -335,7 +342,7 @@ figure{margin:0}
     <div class="tl now"><small>Дни 1-4</small><h3>Подготовка</h3><ul><li>Доступы и метки</li><li>Подарок и бот</li><li>Банк заголовков ниши</li></ul></div>
     <div class="tl"><small>Недели 1-2</small><h3>Тест</h3><ul><li>3 ленивых рилс в день в пробном режиме</li><li>Каждая тема в 2-3 заголовках</li></ul></div>
     <div class="tl"><small>Конец недели 2</small><h3>Отчёт</h3><ul><li>Что зашло и почему</li><li>Цифра регистраций на месяц</li></ul></div>
-    <div class="tl"><small>Месяц 1-2</small><h3>Масштаб</h3><ul><li>Больше того, что дало регистрации</li><li>Лучшие ролики подписчикам</li><li>Дверь в профиле</li></ul></div>
+    <div class="tl"><small>Месяц 1-2</small><h3>Масштаб</h3><ul><li>Больше того, что дало регистрации</li><li>Лучшие ролики подписчикам</li><li>Новые подарки под темы</li></ul></div>
   </div>
   <div class="tbl"><table>
     <thead><tr><th>Раз в неделю в одном чате</th><th>Что видно</th></tr></thead>
@@ -363,7 +370,7 @@ figure{margin:0}
   <h2>Что ещё можем снять с вас</h2>
   <div class="cols">
     <div class="card"><h3>Выкладка</h3><p>Готовые нарезки в VK, YouTube и Rutube по расписанию. Instagram не трогаем</p></div>
-    <div class="card"><h3>Telegram после 18.12</h3><p>Вход в воронку в закрепе и понятные рубрики на постоянной основе</p></div>
+    <div class="card"><h3>Telegram после 18.12</h3><p>Посты канала в тех же смыслах, что рилс и подарки, чтобы новые подписчики из бота сразу попадали в продолжение</p></div>
     <div class="card"><h3>Новые воронки</h3><p>Ваши 4 готовых конвертера и 3 ТЗ собираем в работающие воронки, статьи статейника превращаем в подарки</p></div>
   </div>
 </section>
@@ -373,7 +380,7 @@ figure{margin:0}
   <h2>Что нужно от вас</h2>
   <div class="checks">
     <div class="chk"><i></i>Доступ к Instagram Павла для пробных рилс или ваш человек, который выкладывает по нашему расписанию</div>
-    <div class="chk"><i></i>Доступ к Salebot</div>
+    <div class="chk"><i></i>Доступ к боту и права администратора в основном Telegram-канале для проверки подписки</div>
     <div class="chk"><i></i>Ссылка на VSL и как у вас считаются регистрации</div>
     <div class="chk"><i></i>Материал для 1-2 подарков</div>
     <div class="chk"><i></i>Тема «планирование года» и три сегмента в ней</div>

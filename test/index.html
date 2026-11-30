@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Почему не горят глаза</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--line:#e6dfd4;--ink:#1d2433;--muted:#626a7c;--ember:#e0731c;--ember-soft:#fcebdc;--indigo:#2c3e7a;--soft:#eef0f8;
+ --display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.proto{background:var(--indigo);color:#fff;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
+header img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+header b{display:block;font-size:15px}
+header span{color:var(--muted);font-size:13px}
+.hero{margin-top:12px;border-radius:22px;background:var(--ink);color:#fff;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.hero .t{padding:24px 18px 22px;display:flex;flex-direction:column;gap:10px}
+.hero small{letter-spacing:.1em;text-transform:uppercase;font-size:11.5px;color:#f6b77e}
+.hero h1{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--ember)}
+.hero p{opacity:.88;font-size:14.5px}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+@media (max-width:420px){.hero{grid-template-columns:1fr}.hero img{height:240px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12.5px;color:var(--muted)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:17px 18px;font:700 17px var(--body);cursor:pointer;background:var(--ember);color:#1b1206;text-align:center;text-decoration:none;margin-top:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:22px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ember);width:0;transition:width .3s}
+.qn{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.q{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.25;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;font:16px var(--body);margin-bottom:10px;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--ember);outline:none;background:var(--ember-soft)}
+.backb{background:none;border:0;color:var(--muted);font:14px var(--body);cursor:pointer;margin-top:6px}
+.res-k{margin-top:22px;color:var(--ember);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.res-h{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.15;margin:6px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.box h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.box p+p{margin-top:8px}
+.quote{display:flex;gap:12px;align-items:flex-start}
+.quote img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.quote q{font-size:16.5px;font-weight:600;quotes:"«" "»"}
+.quote small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.step{background:var(--ember-soft);border:0}
+.step b.big{display:block;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.3;margin-bottom:8px}
+.step textarea{width:100%;min-height:92px;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px var(--body);background:var(--card);color:var(--ink);resize:vertical}
+.loop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.loop span{flex:1;min-width:0;text-align:center;background:var(--soft);border-radius:10px;padding:8px 4px;font-size:13.5px;font-weight:600}
+.loop i{font-style:normal;color:var(--muted)}
+.mine{border-left:3px solid var(--ember);padding-left:12px;margin-top:10px}
+ul.list{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.offer{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.offer span{font-weight:700;white-space:nowrap}
+.tag{display:block;color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="proto">Прототип лид-магнита · в рабочей версии открывается в Telegram-боте после подписки на канал</div>
+<div class="wrap">
+  <header>
+    <img src="img/ava.jpg" alt="Павел Кочкин" width="48" height="48">
+    <div><b>Павел Кочкин · Завод горящих глаз</b><span>метод «Предназначение»</span></div>
+  </header>
+
+  <section class="screen on" id="s0">
+    <div class="hero">
+      <div class="t">
+        <small>Тест на 2 минуты перед планом на 2027</small>
+        <h1>Почему <em>не горят глаза</em> и что с этим делать в новом году</h1>
+        <p>5 вопросов. Вы узнаете, что гасит вашу энергию, получите вопрос Павла для первого шага и поймёте, почему план «из головы» на 2027 может не сработать</p>
+      </div>
+      <img src="img/pavel.jpg" alt="Павел Кочкин" width="408" height="600">
+    </div>
+    <div class="chips"><span>батарейка на нуле</span><span>сбитый компас</span><span>всё на мне</span><span>старая мотивация не работает</span></div>
+    <button class="btn" onclick="start()">Пройти тест</button>
+    <p class="note">Это не диагноз, а подсказка, с чего начать</p>
+  </section>
+
+  <section class="screen" id="sq">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="qn" id="qn"></div>
+    <h2 class="q" id="qt"></h2>
+    <div id="opts"></div>
+    <button class="backb" onclick="prev()">← назад</button>
+  </section>
+
+  <section class="screen" id="sr">
+    <div class="res-k">Что гасит ваши глаза</div>
+    <h2 class="res-h" id="rh"></h2>
+    <p id="rd"></p>
+
+    <div class="box"><div class="quote"><img src="img/ava.jpg" alt="" width="40" height="40"><div><q id="rq"></q><small>Павел Кочкин, из его постов</small></div></div></div>
+
+    <div class="box step"><h3>Первый шаг на 10 минут</h3><b class="big" id="sq1"></b><p id="sq2"></p>
+      <label for="ans" class="note" style="display:block;text-align:left;margin-top:10px">Запишите ответ здесь, он останется только у вас</label>
+      <textarea id="ans" placeholder="Мой ответ..."></textarea>
+    </div>
+
+    <div class="box"><h3>Почему план на 2027 «из головы» не сработает</h3>
+      <p>Большинство целей сливаются, потому что их планируют из головы: не глядя на своё состояние, энергию и реальные ресурсы. Дальше всё идёт по одному кругу</p>
+      <div class="loop"><span>давление</span><i>→</i><span>выгорание</span><i>→</i><span>откаты</span></div>
+      <p>Планы есть, а движения нет</p>
+      <p class="mine" id="r27"></p>
+    </div>
+
+    <div class="box"><h3>Как это решает метод Павла</h3>
+      <ul class="list">
+        <li>практики по 10-15 минут на фоне обычной жизни, без «времени на учёбу»</li>
+        <li>без эзотерики и пафоса: понятные шаги, раз-два-три</li>
+        <li>исследуем себя с уважением, а не «чиним» и не ломаем</li>
+        <li>работает даже когда «нет запроса»</li>
+      </ul>
+      <div class="offer"><b>Тест-драйв метода, 5 дней</b><span>1 900 ₽</span></div>
+    </div>
+
+    <a class="btn" href="#" onclick="return false">Смотреть разговор Павла · 30 минут</a>
+    <span class="tag">в рабочей версии: бот присылает видео, через день спрашивает, что получилось с вопросом, и приглашает на тест-драйв</span>
+    <button class="btn ghost" onclick="show('s0')">Пройти ещё раз</button>
+  </section>
+
+  <footer>Прототип: типы из портретов аудитории проекта, цитаты и вопросы из постов Павла в Instagram. Тексты черновые, финал согласуем с командой</footer>
+</div>
+<script>
+var T={
+ bat:{h:'Батарейка на нуле',d:'Дела идут, деньги приходят, а внутри пусто. Сил хватает на работу и на телефон вечером. Энергия уходит на обслуживание жизни, а не на саму жизнь',
+  q:'Вчера закрыл сделку, получил деньги и… пусто. Как будто кто-то выключил пульт управления',
+  s1:'В каком режиме вы прожили этот год и готовы ли продолжать в том же?',s2:'Ответьте честно, одним абзацем. Если ответ «нет», это уже первый шаг',
+  r:'Ваш случай: план поверх пустой батарейки даёт ещё больше давления. Сначала вернуть энергию, потом ставить цели'},
+ com:{h:'Сбитый компас',d:'Всё вроде есть, а куда дальше, непонятно. Старая цель выполнена или перестала быть важной, новой нет. Пробовали разное, но так и не поняли, что ваше',
+  q:'Рыба не поймёт, что она рыба, если рядом нет паука, орла и енота',
+  s1:'Что вы делаете с удовольствием, даже если вам за это не платят?',s2:'Выпишите всё, что приходит в голову, даже странное. Павел говорит: «Ответ там»',
+  r:'Ваш случай: без направления план на год превращается в список «надо». Сначала понять, что ваше, потом планировать'},
+ foc:{h:'Всё на мне',d:'Много начато, мало доведено, и всё держится на вас. Отпустить страшно, «накосячат». Сил уходит больше, чем приходит результата',
+  q:'Шаг №0 - фокус на себя. Определи свой мотив',
+  s1:'Представьте себя через 5 лет, если ничего не изменится. Что будет?',s2:'Опишите один обычный день из того будущего: утро, работа, вечер',
+  r:'Ваш случай: план на 2027 поверх тех же привычек даст тот же 2026. Сначала мотив и фокус, потом задачи'},
+ cri:{h:'Старая мотивация не работает',d:'Квартира побольше и машина понаряднее больше не зажигают. Дело получилось «по залёту»: бросить жалко, продолжать скучно. Старое не работает, а новое ещё не найдено',
+  q:'Деньги решают вопросы, но не решают внутренний запрос',
+  s1:'Готовы ли вы приплачивать за то, что делаете сейчас?',s2:'Если первое, что пришло в голову, «нуу… не настолько», запишите это. Это честный ответ',
+  r:'Ваш случай: новый план на старой мотивации быстро сдуется. Сначала найти, что зажигает сейчас'}
+};
+var Q=[
+ {t:'Как вы себя чувствуете к вечеру?',o:[['Выжат(а), сил только на телефон','bat'],['Вроде всё сделал(а), но непонятно зачем','com'],['Куча начатого, ничего не доведено','foc'],['Раздражает сама жизнь, которой живу','cri']]},
+ {t:'Что вы сказали бы о своей работе?',o:[['Тяну на силе воли','bat'],['Нормальная, но не моё, а что моё, не знаю','com'],['Всё держится на мне, отпустить не могу','foc'],['Получилось «по залёту», бросить жалко','cri']]},
+ {t:'Как прошли ваши планы на 2026?',o:[['Начал(а) бодро и выдохся к весне','bat'],['Не было понятной цели','com'],['Целей много, половина брошена','foc'],['Цели выполнены, а радости нет','cri']]},
+ {t:'Если бы вам дали месяц свободы, вы бы...',o:[['Отсыпались и восстанавливались','bat'],['Искали, чем хочу заниматься','com'],['Наконец доделали свои проекты','foc'],['Поменяли всё: работу, город, круг','cri']]},
+ {t:'Какая фраза про вас?',o:[['«Нет сил ни на что»','bat'],['«Не знаю, чего хочу»','com'],['«Знаю, что делать, но не делаю»','foc'],['«Старое не работает, нового нет»','cri']]}
+];
+var i=0,ans=[];
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function start(){i=0;ans=[];render();show('sq')}
+function render(){var q=Q[i];document.getElementById('qn').textContent='Вопрос '+(i+1)+' из '+Q.length;document.getElementById('qt').textContent=q.t;document.getElementById('prog').style.width=(i/Q.length*100)+'%';var o=document.getElementById('opts');o.innerHTML='';q.o.forEach(function(x){var b=document.createElement('button');b.className='opt';b.textContent=x[0];b.onclick=function(){ans[i]=x[1];i++;if(i<Q.length)render();else result()};o.appendChild(b)})}
+function prev(){if(i>0){i--;render()}else show('s0')}
+function result(){var c={};ans.forEach(function(k){c[k]=(c[k]||0)+1});
+ var k=Object.keys(c).sort(function(a,b){return c[b]-c[a]||ans.lastIndexOf(b)-ans.lastIndexOf(a)})[0],a=T[k];
+ document.getElementById('rh').textContent=a.h;document.getElementById('rd').textContent=a.d;document.getElementById('rq').textContent=a.q;
+ document.getElementById('sq1').textContent=a.s1;document.getElementById('sq2').textContent=a.s2;document.getElementById('r27').textContent=a.r;
+ document.getElementById('ans').value='';show('sr')}
+</script>
+</body>
+</html>
