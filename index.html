@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<title>Стратегия «Завод горящих глаз»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: одна колонка-документ, каждый раздел = схема + короткие подписи. Тёплая бумага, чернильный синий, янтарь «горящих глаз» */
+:root{
+  --bg:#f6f3ee; --paper:#ffffff; --ink:#1d2433; --muted:#5b6274; --line:#e4ddd2;
+  --ember:#e0731c; --ember-soft:#fbe7d4; --indigo:#2c3e7a; --indigo-soft:#e5e9f6; --good:#2f7d55;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14171f; --paper:#1d212c; --ink:#eceef3; --muted:#a5abba; --line:#2f3443;
+  --ember:#f08c3a; --ember-soft:#3a2a1c; --indigo:#9fb0ee; --indigo-soft:#232a44; --good:#5fc08c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171f; --paper:#1d212c; --ink:#eceef3; --muted:#a5abba; --line:#2f3443;
+  --ember:#f08c3a; --ember-soft:#3a2a1c; --indigo:#9fb0ee; --indigo-soft:#232a44; --good:#5fc08c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:0 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.15}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,48px);letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(20px,3vw,28px)}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+section{display:flex;flex-direction:column;gap:18px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ember)}
+.sub{color:var(--muted);max-width:68ch}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:8px;display:flex;flex-direction:column;gap:16px}
+.hero .lead{font-size:18px;max-width:60ch;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.eye{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--ember);box-shadow:0 0 0 .18em var(--ember-soft);vertical-align:.12em;margin-right:.18em}
+.short{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.short ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile b{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums;color:var(--indigo)}
+.tile.hot b{color:var(--ember)}
+.tile span{font-size:13.5px;color:var(--muted)}
+.insight{border-left:4px solid var(--ember);background:var(--ember-soft);border-radius:0 12px 12px 0;padding:14px 18px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card p{color:var(--muted);font-size:15px}
+.bars{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.bar .lbl{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;flex-wrap:wrap}
+.bar .lbl b{font-variant-numeric:tabular-nums}
+.track{height:14px;border-radius:999px;background:var(--indigo-soft);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--muted)}
+.fill.e{background:var(--ember)}
+.note{font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr;gap:14px}
+.lane{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lane h3{font-size:15px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.step{border-radius:10px;padding:8px 12px;font-size:14px;background:var(--indigo-soft);color:var(--ink)}
+.step.bad{background:transparent;border:1px dashed var(--ember);color:var(--ember)}
+.step.ours{background:var(--ember-soft)}
+.arr{color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.us td{background:var(--ember-soft)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.timeline{grid-template-columns:1fr}}
+.tl{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--indigo);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tl.now{border-top-color:var(--ember)}
+.tl small{font-weight:700;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tl ul{font-size:14.5px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.checks{grid-template-columns:1fr}}
+.chk{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;display:flex;gap:10px}
+.chk i{font-style:normal;flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--indigo)}
+.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+/* Макеты телефона: экран одинаковый в обеих темах */
+:root{--scr:#121521;--scr-2:#2a2f45;--scr-fg:#f4f1ea;--bubble:#262b3d;--bubble-me:#3d4fa0}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero .txt{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+@media (max-width:760px){.phones{grid-template-columns:1fr;justify-items:center}}
+.ph{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
+.ph figcaption{font-size:14px;color:var(--muted);text-align:center;max-width:260px}
+.ph figcaption b{color:var(--ink)}
+figure{margin:0}
+.phone{width:100%;max-width:250px;aspect-ratio:9/18.5;border-radius:34px;border:7px solid var(--ink);background:var(--scr);color:var(--scr-fg);overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:12.5px;box-shadow:0 18px 40px -24px rgba(20,24,40,.55)}
+.phone .notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:999px;background:var(--ink);z-index:2}
+.reel{background:radial-gradient(120% 70% at 50% 30%,#3a4466 0%,var(--scr) 70%);justify-content:space-between;padding:34px 14px 16px}
+.reel .tag{align-self:flex-start;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 9px}
+.reel .head{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.15;text-align:center;text-wrap:balance}
+.reel .head em{font-style:normal;color:var(--ember)}
+.reel .glow{width:56px;height:56px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,var(--ember) 0%,rgba(224,115,28,.25) 55%,transparent 72%)}
+.reel .cap{display:flex;flex-direction:column;gap:6px;font-size:11.5px;line-height:1.4}
+.reel .cap b{font-size:12px}
+.reel .cta{background:rgba(224,115,28,.22);border:1px solid var(--ember);border-radius:10px;padding:7px 9px}
+.scr-head{padding:30px 14px 10px;border-bottom:1px solid var(--scr-2);font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.ava{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--ember),#7a4bd0)}
+.ava.s{width:20px;height:20px;background:var(--scr-2)}
+.list{padding:10px 12px;display:flex;flex-direction:column;gap:11px}
+.cm{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.cm b{display:block;font-size:11px;color:#a9b0c8;font-weight:600}
+.cm .w{color:var(--ember);font-weight:700}
+.dm{padding:12px;display:flex;flex-direction:column;gap:8px}
+.bub{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:8px 10px;max-width:88%;line-height:1.38}
+.bub.me{align-self:flex-end;background:var(--bubble-me);border-radius:14px 14px 4px 14px}
+.bub .btn{display:block;margin-top:7px;background:var(--ember);color:#1b1206;font-weight:700;text-align:center;border-radius:8px;padding:6px}
+.prof{padding:30px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.prof .top{display:flex;gap:10px;align-items:center}
+.prof .ava{width:48px;height:48px}
+.prof .nums{display:flex;gap:10px;font-size:11px;color:#c9cde0}
+.prof .nums b{display:block;color:var(--scr-fg);font-size:13px}
+.prof .bio{font-size:11.5px;line-height:1.4}
+.prof .link{background:var(--ember);color:#1b1206;font-weight:700;border-radius:8px;padding:6px;text-align:center;font-size:11.5px}
+.hl{display:flex;gap:9px}
+.hl span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:#c9cde0}
+.hl i{width:36px;height:36px;border-radius:50%;border:2px solid var(--ember);background:var(--scr-2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid3 i{aspect-ratio:9/14;background:var(--scr-2);position:relative}
+.grid3 i.pin::after{content:"вход";position:absolute;left:4px;bottom:4px;font-style:normal;font-size:9px;background:var(--ember);color:#1b1206;border-radius:4px;padding:1px 4px;font-weight:700}
+.mock-note{font-size:13px;color:var(--muted)}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="txt">
+    <div class="kicker">Стратегия · 30.11.2026</div>
+    <h1><span class="eye"></span>Вход в воронку из рилс Павла</h1>
+    <p class="lead">Как поднять регистрации из контента с 200-250 в месяц к 1000: что мы увидели снаружи, какой участок берём на себя и как это меряем</p>
+    <div class="meta"><span>Для Натальи Василенко</span><span>От Елены и Романа</span><span>Основа: созвон, паспорт проекта, лента Instagram @pavelkochkinrussia</span></div>
+  </div>
+  <figure class="ph">
+    <div class="phone reel" role="img" aria-label="Макет ленивого рилс: крупный заголовок на экране и призыв со словом в описании">
+      <span class="notch"></span>
+      <span class="tag">Пробный рилс</span>
+      <div class="glow"></div>
+      <div class="head">«Нет запроса» - <em>это тоже запрос</em></div>
+      <div class="cap"><b>pavelkochkinrussia</b><span>Когда всё вроде есть, а глаза не горят...</span><span class="cta">Напишите в комментариях ЗАПРОС - пришлю практику на 10 минут</span></div>
+    </div>
+    <figcaption><b>Макет ленивого рилс.</b> Фраза из вашего УТП, финальные заголовки - из банка ниши</figcaption>
+  </figure>
+</header>
+
+<section class="short">
+  <h2>Коротко</h2>
+  <ol>
+    <li>Воронка у вас работает: VSL, тест-драйв за 1900 ₽, флагман. Узкое место раньше неё: людей, которые доходят до входа, мало</li>
+    <li>Почти весь вход держится на ручной переписке после подписки. Это потолок: сколько успевает написать один человек, столько и регистраций</li>
+    <li>Нарезки собирают охват, но ничего не обещают, поэтому кодовое слово под ними молчит. На ролике Павла, где слово обещало конкретный подарок, комментариев было в 8 раз больше на каждый просмотр</li>
+    <li>Предлагаем взять участок: пробные ленивые рилс в основном аккаунте Павла, у каждого одно кодовое слово, подарок приходит ботом сразу, дальше ссылка на VSL с нашей меткой</li>
+    <li>Первые 2 недели - тест и замер, после него называем цифру регистраций на месяц. Ваши 9 нарезок в сутки, работа Серёжи и Пети не меняются</li>
+  </ol>
+</section>
+
+<section>
+  <div class="kicker">1 · Ваши цифры с созвона</div>
+  <h2>Откуда сейчас берутся регистрации</h2>
+  <div class="tiles">
+    <div class="tile"><b>200-250</b><span>регистраций в месяц из контента сейчас</span></div>
+    <div class="tile hot"><b>1000-1500</b><span>цель в месяц</span></div>
+    <div class="tile"><b>2-2,5 тыс</b><span>новых подписчиков в месяц с пробных рилс</span></div>
+    <div class="tile"><b>~600 / 5-7%</b><span>переписок в неделю вручную / доля ответивших</span></div>
+  </div>
+  <p class="insight">600 переписок в неделю при ответе 5-7% дают 30-42 человека в неделю, то есть 120-170 в месяц. Это большая часть ваших 200-250. Подписчиков приходит больше, чем успевает обработать один человек</p>
+</section>
+
+<section>
+  <div class="kicker">2 · Что видно снаружи</div>
+  <h2>Instagram Павла глазами нового подписчика</h2>
+  <p class="sub">Сняли ленту профиля: 44 публикации. Пробные рилс в ленту не попадают, поэтому их здесь нет, их цифры видны только изнутри аккаунта</p>
+  <div class="cols">
+    <div class="card"><h3>Профиль без двери</h3><p>Последний собственный пост Павла в ленте вышел 31.10.2025. Свежее - только чужие подкасты, где Павел соавтор. Человек подписался после пробного рилс, зашёл в профиль и не видит, что тут можно получить</p></div>
+    <div class="card"><h3>Миллион без призыва</h3><p>Ролик «А вы уверены, что занимаетесь своим делом?» в подкасте ilja_giessbrecht, 21.09: 1 055 746 просмотров, 477 комментариев. В подписи «смотрите новый выпуск», вход в вашу воронку не стоял</p></div>
+    <div class="card"><h3>Слово работает, если есть обещание</h3><p>Ролик с Павлом у densays со словом ПАРТНЕР и обещанным руководством: 72 751 просмотр, 281 комментарий</p></div>
+  </div>
+  <div class="bars" role="img" aria-label="Комментарии на 1000 просмотров: 0,45 у ролика без призыва и 3,9 у ролика с кодовым словом">
+    <h3>Комментариев на 1 000 просмотров</h3>
+    <div class="bar"><div class="lbl"><span>Миллионник, без призыва</span><b>0,45</b></div><div class="track"><div class="fill" style="width:11.5%"></div></div></div>
+    <div class="bar"><div class="lbl"><span>Кодовое слово + обещанный подарок</span><b>3,9</b></div><div class="track"><div class="fill e" style="width:100%"></div></div></div>
+    <p class="note">Два ролика с Павлом на чужих аккаунтах, это пример механики, а не прогноз. У вас цифру даст замер первой недели</p>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">3 · Где теряются люди</div>
+  <h2>Путь подписчика: сейчас и с нашим участком</h2>
+  <div class="flow">
+    <div class="lane">
+      <h3>Сейчас</h3>
+      <div class="steps">
+        <span class="step">Нарезка: мысль Павла</span><span class="arr">→</span>
+        <span class="step">Подписка</span><span class="arr">→</span>
+        <span class="step bad">В профиле нет входа</span><span class="arr">→</span>
+        <span class="step bad">Ждёт сообщения от менеджера</span><span class="arr">→</span>
+        <span class="step">Отвечают 5-7%</span><span class="arr">→</span>
+        <span class="step">VSL</span>
+      </div>
+    </div>
+    <div class="lane">
+      <h3>С нашим участком</h3>
+      <div class="steps">
+        <span class="step ours">Ленивый рилс с обещанием</span><span class="arr">→</span>
+        <span class="step ours">Слово в комментарии</span><span class="arr">→</span>
+        <span class="step ours">Бот сразу присылает подарок</span><span class="arr">→</span>
+        <span class="step ours">VSL по метке</span><span class="arr">→</span>
+        <span class="step">Тест-драйв 1900 ₽</span><span class="arr">→</span>
+        <span class="step">Флагман</span>
+      </div>
+    </div>
+  </div>
+  <p class="sub">Ручная переписка остаётся: она хорошо работает с теми, кто подписался после нарезок. Наш вход добавляется рядом и не требует людей</p>
+</section>
+
+<section>
+  <div class="kicker">4 · Что берём на себя</div>
+  <h2>Пробные рилс в основном аккаунте Павла</h2>
+  <div class="cols">
+    <div class="card"><h3>Почему основной, а не новый</h3><p>У аккаунта есть 36 тыс подписчиков, история и тема, которую Instagram уже понимает. Новому аккаунту на это нужны месяцы, и он рискует баном при прогреве</p></div>
+    <div class="card"><h3>Почему пробный режим</h3><p>Пробные рилс видят люди, которые ещё не подписаны. Лента Павла не засоряется, можно проверять много тем и заголовков. То, что зашло, потом показываем и подписчикам</p></div>
+    <div class="card"><h3>Почему ленивые рилс</h3><p>Павлу не нужно ничего записывать. Крупный заголовок на экране, спокойный фон, описание с одним призывом. Вы говорили, что такие ролики у вас залетают, а затык в текстах. Тексты как раз наша часть</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Кто</th><th>Участок</th></tr></thead>
+    <tbody>
+      <tr><td>Наталья</td><td>База, когорты, запуски, запуск 18.12</td></tr>
+      <tr><td>Серёжа</td><td>Контент-завод, инфоповоды по базе, нарезки</td></tr>
+      <tr><td>Петя</td><td>Платный трафик: Яндекс, РСЯ, Telegram Ads</td></tr>
+      <tr class="us"><td>Елена и Роман</td><td>Пробные ленивые рилс с кодовыми словами в аккаунте Павла, бот с подарком, вход в VSL, отчёт по регистрациям</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="kicker">5 · О чём ролики</div>
+  <h2>Темы берём из вашего метода и ваших сегментов</h2>
+  <div class="cols">
+    <div class="card"><h3>Смыслы из паспорта</h3><ul><li>Быстрее терапии: 3 месяца вместо 5-6 лет</li><li>«Нет запроса» - тоже запрос</li><li>Без пафоса и «магии», техники раз-два-три</li><li>Практики по 10-15 минут на фоне жизни</li><li>«Кто я, куда я» и как это реализовать</li></ul></div>
+    <div class="card"><h3>Кому говорим</h3><ul><li>Выгорели и устали</li><li>Потеряли направление и смысл</li><li>Начинают и не доводят до конца</li><li>Старое не работает, нового ещё нет</li></ul></div>
+    <div class="card"><h3>До конца декабря</h3><p>Ваша тема «планирование года» и три сегмента в ней. Ролики декабря целим только в них, чтобы тест совпал с вашим запуском</p></div>
+  </div>
+  <p class="insight">Заголовки не сочиняем с нуля. Сначала собираем банк того, что реально залетело у экспертов вашей ниши, затем переписываем под Павла и пропускаем через нашу проверку качества. Это наш ответ на ваше «нейросеть выдаёт ерунду, правлю 70%»</p>
+</section>
+
+<section>
+  <div class="kicker">6 · Подарок и бот</div>
+  <h2>Что человек получает за слово</h2>
+  <div class="phones">
+    <figure class="ph">
+      <div class="phone" role="img" aria-label="Макет комментариев под рилс с кодовым словом">
+        <span class="notch"></span>
+        <div class="scr-head">Комментарии</div>
+        <div class="list">
+          <div class="cm"><span class="ava s"></span><div><b>pavelkochkinrussia</b>Я начну: <span class="w">ЗАПРОС</span></div></div>
+          <div class="cm"><span class="ava s"></span><div><b>подписчица 1</b><span class="w">ЗАПРОС</span>, у меня как раз так</div></div>
+          <div class="cm"><span class="ava s"></span><div><b>подписчик 2</b><span class="w">ЗАПРОС</span></div></div>
+          <div class="cm"><span class="ava s"></span><div><b>pavelkochkinrussia</b>Отправили в директ 🙌</div></div>
+          <div class="cm"><span class="ava s"></span><div><b>подписчица 3</b>А мне можно? <span class="w">ЗАПРОС</span></div></div>
+        </div>
+      </div>
+      <figcaption><b>1. Слово в комментарии.</b> Первый комментарий оставляем сами, это подсказывает людям, что писать</figcaption>
+    </figure>
+    <figure class="ph">
+      <div class="phone" role="img" aria-label="Макет сообщения бота в директе с подарком и ссылкой на VSL">
+        <span class="notch"></span>
+        <div class="scr-head"><span class="ava"></span>pavelkochkinrussia</div>
+        <div class="dm">
+          <div class="bub">Привет! Вот практика, о которой говорил Павел. 10 минут, можно прямо сейчас<span class="btn">Открыть практику</span></div>
+          <div class="bub">Что сейчас ближе вам?<br>1 - устал(а)<br>2 - не понимаю, куда дальше</div>
+          <div class="bub me">2</div>
+          <div class="bub">Тогда начните с разговора Павла о том, как найти направление<span class="btn">Смотреть видео</span></div>
+        </div>
+      </div>
+      <figcaption><b>2. Подарок в директ сразу.</b> Бот в Salebot, один вопрос про ситуацию, дальше VSL по метке</figcaption>
+    </figure>
+    <figure class="ph">
+      <div class="phone" role="img" aria-label="Макет профиля с одной ссылкой, хайлайтом Начни здесь и закреплёнными роликами-входами">
+        <span class="notch"></span>
+        <div class="prof">
+          <div class="top"><span class="ava"></span><div class="nums"><span><b>36 тыс</b>подписчики</span></div></div>
+          <div class="bio"><b>Павел Кочкин</b><br>Предназначение: кто я, куда я и как это реализовать</div>
+          <div class="link">Бесплатный урок</div>
+          <div class="hl"><span><i></i>Начни здесь</span><span><i></i>Отзывы</span><span><i></i>Метод</span></div>
+        </div>
+        <div class="grid3"><i class="pin"></i><i class="pin"></i><i class="pin"></i><i></i><i></i><i></i></div>
+      </div>
+      <figcaption><b>3. Дверь в профиле.</b> Одна ссылка, «Начни здесь» и 3 закреплённых ролика-входа</figcaption>
+    </figure>
+  </div>
+  <p class="mock-note">Это макеты для понимания механики. Тексты, подарок и вопрос бота собираем из ваших материалов</p>
+  <div class="cols">
+    <div class="card"><h3>Подарок из ваших материалов</h3><p>Выбираем вместе из того, что уже есть: одна практика курса на 10-15 минут, статья со статейника, короткий тест «есть ли у меня запрос». Каждый подарок продолжается приглашением на VSL</p></div>
+    <div class="card"><h3>Бот в вашей системе</h3><p>Собираем в Salebot, чтобы всё осталось в одной системе. Слово в комментарии → сообщение в директ → подарок → один вопрос про ситуацию → ссылка на VSL</p></div>
+    <div class="card"><h3>Метка на каждом шаге</h3><p>У каждой темы своя метка. В отчёте видно, какой ролик дал слова, какой дал регистрации, а какой только просмотры</p></div>
+  </div>
+  <p class="sub">Дверь в профиле: шапка с одним действием и 3 закреплённых рилс-входа с кодовыми словами. Шапку снаружи мы целиком не видели, сверим на старте</p>
+</section>
+
+<section>
+  <div class="kicker">7 · Обратный расчёт</div>
+  <h2>Сколько кодовых слов нужно на каждые 100 регистраций</h2>
+  <p class="sub">Доли дошедших до регистрации в вашей нише у нас пока нет, поэтому три сценария. Настоящую долю покажет первая неделя</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Из написавших слово дошли до VSL</th><th>Слов на 100 регистраций</th><th>Слов в день</th></tr></thead>
+    <tbody>
+      <tr><td>30%</td><td class="num">≈ 333</td><td class="num">≈ 11</td></tr>
+      <tr><td>50%</td><td class="num">200</td><td class="num">≈ 7</td></tr>
+      <tr><td>70%</td><td class="num">≈ 143</td><td class="num">≈ 5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Расчёт на месяц в 30 дней. Регистрацией считаем вход в VSL по нашей метке</p>
+</section>
+
+<section>
+  <div class="kicker">8 · Как идём</div>
+  <h2>Сначала замер, потом цифра на месяц</h2>
+  <div class="timeline">
+    <div class="tl now"><small>Дни 1-4</small><h3>Подготовка</h3><ul><li>Доступы и метки</li><li>Подарок и бот</li><li>Банк заголовков ниши</li></ul></div>
+    <div class="tl"><small>Недели 1-2</small><h3>Тест</h3><ul><li>3 ленивых рилс в день в пробном режиме</li><li>Каждая тема в 2-3 заголовках</li></ul></div>
+    <div class="tl"><small>Конец недели 2</small><h3>Отчёт</h3><ul><li>Что зашло и почему</li><li>Цифра регистраций на месяц</li></ul></div>
+    <div class="tl"><small>Месяц 1-2</small><h3>Масштаб</h3><ul><li>Больше того, что дало регистрации</li><li>Лучшие ролики подписчикам</li><li>Дверь в профиле</li></ul></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Раз в неделю в одном чате</th><th>Что видно</th></tr></thead>
+    <tbody>
+      <tr><td>Просмотры пробных рилс</td><td>какие темы цепляют людей вне подписки</td></tr>
+      <tr><td>Кодовые слова</td><td>какие обещания работают</td></tr>
+      <tr><td>Вход в бот и VSL</td><td>где люди отваливаются</td></tr>
+      <tr><td>Регистрации и тест-драйвы по метке</td><td>сколько дал именно наш участок</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="kicker">9 · Ваше условие</div>
+  <h2>Без инфоцыганства</h2>
+  <div class="cols">
+    <div class="card"><h3>Регалии только проверяемые</h3><p>TEDx, Harvard Business School, книги, курсы на EdX и Coursera - со ссылками, если спросят</p></div>
+    <div class="card"><h3>Без обещаний дохода</h3><p>Никаких «x2 за месяц» в роликах. Говорим о ясности, энергии и шагах, как в вашем УТП</p></div>
+    <div class="card"><h3>Бережно с тяжёлыми темами</h3><p>Выгорание показываем через узнаваемые сцены жизни, без запугивания</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">10 · Дальше, если захотите</div>
+  <h2>Что ещё можем снять с вас</h2>
+  <div class="cols">
+    <div class="card"><h3>Выкладка</h3><p>Готовые нарезки в VK, YouTube и Rutube по расписанию. Instagram не трогаем</p></div>
+    <div class="card"><h3>Telegram после 18.12</h3><p>Вход в воронку в закрепе и понятные рубрики на постоянной основе</p></div>
+    <div class="card"><h3>Новые воронки</h3><p>Ваши 4 готовых конвертера и 3 ТЗ собираем в работающие воронки, статьи статейника превращаем в подарки</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">11 · Для старта</div>
+  <h2>Что нужно от вас</h2>
+  <div class="checks">
+    <div class="chk"><i></i>Доступ к Instagram Павла для пробных рилс или ваш человек, который выкладывает по нашему расписанию</div>
+    <div class="chk"><i></i>Доступ к Salebot</div>
+    <div class="chk"><i></i>Ссылка на VSL и как у вас считаются регистрации</div>
+    <div class="chk"><i></i>Материал для 1-2 подарков</div>
+    <div class="chk"><i></i>Тема «планирование года» и три сегмента в ней</div>
+    <div class="chk"><i></i>Скрин статистики пробных рилс за 30 дней</div>
+  </div>
+</section>
+
+<p class="foot">Цифры раздела 1 - ваши слова с созвона. Раздел 2 - открытая лента Instagram @pavelkochkinrussia на 28.11.2026, 44 публикации. Смыслы и сегменты - паспорт проекта и описание курса</p>
+
+</div>
+
+</body>
+</html>
